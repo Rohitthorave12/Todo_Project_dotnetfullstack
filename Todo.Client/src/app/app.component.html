@@ -1,0 +1,20 @@
+<header class="topbar">
+  <a class="brand" routerLink="/">Todo</a>
+  @if (auth.currentUser) {
+  <nav>
+    <a routerLink="/todos" routerLinkActive="active">Tasks</a>
+    <a routerLink="/users" routerLinkActive="active">Profile</a>
+    <a routerLink="/categories" routerLinkActive="active">Categories</a>
+    <button type="button" (click)="logout()">Sign out</button>
+  </nav>
+  } @else {
+  <nav>
+    <a routerLink="/login" routerLinkActive="active">Sign in</a>
+    <a routerLink="/register" routerLinkActive="active">Create account</a>
+  </nav>
+  }
+</header>
+
+<main class="page">
+  <router-outlet />
+</main>

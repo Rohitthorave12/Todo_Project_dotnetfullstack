@@ -1,0 +1,45 @@
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: #35493a;
+  color: #fffefa;
+}
+
+.brand {
+  color: #fffefa;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  text-decoration: none;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 8px;
+}
+
+.topbar nav a {
+  color: #e1e9df;
+  padding: 8px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.topbar nav a:hover {
+  background: rgba(255, 254, 250, .1);
+  color: #fffefa;
+}
+
+.topbar nav a.active {
+  background: #526e56;
+  color: #fffefa;
+}
+
+.page {
+  min-height: calc(100vh - 64px);
+  background: var(--page);
+}

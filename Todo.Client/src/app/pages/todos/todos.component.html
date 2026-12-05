@@ -1,0 +1,51 @@
+<section class="container">
+  <div class="heading">
+    <div>
+      <p class="eyebrow">My workspace</p>
+      <h1>Tasks</h1>
+    </div>
+  </div>
+
+  <form class="card task-form" (ngSubmit)="create()">
+    <input [(ngModel)]="title" name="title" placeholder="What needs to be done?" required />
+    <textarea [(ngModel)]="description" name="description" placeholder="Description"></textarea>
+    <div class="form-grid">
+      <select [(ngModel)]="priority" name="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+      <input [(ngModel)]="dueDate" name="dueDate" type="datetime-local" />
+      <select [(ngModel)]="categoryId" name="categoryId" required>
+        <option [ngValue]="null">Select category</option>
+        @for (category of categories; track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+    <button type="submit" [disabled]="categoryId === null">Add task</button>
+  </form>
+
+  <div class="task-list">
+    @for (todo of todos; track todo.id) {
+      <article class="card task" [class.completed]="todo.isCompleted">
+        <button class="check" (click)="toggle(todo)" [attr.aria-label]="todo.isCompleted ? 'Mark incomplete' : 'Mark complete'">
+          {{ todo.isCompleted ? '✓' : '' }}
+        </button>
+        <div class="task-content">
+          <h3>{{ todo.title }}</h3>
+          @if (todo.description) { <p>{{ todo.description }}</p> }
+          <div class="meta">
+            <span class="priority {{ todo.priority.toLowerCase() }}">{{ todo.priority }}</span>
+            <span>{{ todo.categoryName }}</span>
+            <span>{{ todo.userName }}</span>
+            @if (todo.dueDate) { <span>Due {{ todo.dueDate | date:'medium' }}</span> }
+          </div>
+        </div>
+        <button class="danger" (click)="remove(todo.id)">Delete</button>
+      </article>
+    } @empty {
+      <div class="card empty">No tasks yet. Create your first task above.</div>
+    }
+  </div>
+</section>

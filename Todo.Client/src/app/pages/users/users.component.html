@@ -1,0 +1,15 @@
+<section class="container">
+  <div class="heading">
+    <div>
+      <p class="eyebrow">Account</p>
+      <h1>My profile</h1>
+    </div>
+  </div>
+
+  @if (user) {
+    <div class="card">
+      <p><strong>Name:</strong> {{ user.name }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+  }
+</section>

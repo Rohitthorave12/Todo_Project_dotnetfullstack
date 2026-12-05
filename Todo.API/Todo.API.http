@@ -1,0 +1,34 @@
+@Todo.API_HostAddress = http://localhost:5062
+
+### Get users
+GET {{Todo.API_HostAddress}}/api/users
+
+### Create user
+POST {{Todo.API_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com"
+}
+
+### Get categories
+GET {{Todo.API_HostAddress}}/api/categories
+
+### Create todo item
+POST {{Todo.API_HostAddress}}/api/todo-items
+Content-Type: application/json
+
+{
+  "title": "Complete project setup",
+  "description": "Verify migrations and API endpoints",
+  "priority": "High",
+  "dueDate": "2026-12-31T18:00:00+05:30",
+  "userId": 1,
+  "categoryId": 1
+}
+
+### Get todo items
+GET {{Todo.API_HostAddress}}/api/todo-items
+
+###

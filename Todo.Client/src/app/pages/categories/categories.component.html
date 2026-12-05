@@ -1,0 +1,24 @@
+<section class="container">
+  <div class="heading">
+    <div>
+      <p class="eyebrow">Organize</p>
+      <h1>Categories</h1>
+    </div>
+  </div>
+
+  <form class="card form" (ngSubmit)="create()">
+    <input [(ngModel)]="name" name="name" placeholder="Category name" required />
+    <button type="submit">Add category</button>
+  </form>
+
+  <div class="category-grid">
+    @for (category of categories; track category.id) {
+      <article class="card category">
+        <span>{{ category.name }}</span>
+        <button class="danger" (click)="remove(category.id)">Delete</button>
+      </article>
+    } @empty {
+      <div class="card empty">No categories yet.</div>
+    }
+  </div>
+</section>

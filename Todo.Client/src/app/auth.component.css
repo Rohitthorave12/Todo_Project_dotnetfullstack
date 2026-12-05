@@ -1,0 +1,59 @@
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.heading {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.heading h1 {
+  margin: 4px 0 0;
+  font-size: 2rem;
+  letter-spacing: -.04em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+small {
+  color: var(--muted);
+}
+
+[role="alert"] {
+  margin: 0;
+  color: var(--danger);
+}
+
+.container > p {
+  color: var(--muted);
+  text-align: center;
+}
+
+.container > p a {
+  font-weight: 600;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.container > p a:hover {
+  text-decoration-color: currentColor;
+}
