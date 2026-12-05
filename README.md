@@ -1,4 +1,4 @@
-# Todo App
+# Todo_Project_dotnetfullstack
 
 A full-stack todo application with an ASP.NET Core Web API and an Angular client.
 
